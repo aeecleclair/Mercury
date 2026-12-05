@@ -34,7 +34,7 @@
 		"@napi-rs/canvas": "^1.0.8",
 		"@prisma/client": "^6.19.0",
 		"asciiart-logo": "^0.2.7",
-		"discord.js": "^14.25.1",
+		"discord.js": "^14.28.1",
 		"dotenv": "^17.2.3",
 		"node-cron": "^4.2.1"
 	},
