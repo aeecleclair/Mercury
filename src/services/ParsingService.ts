@@ -52,7 +52,7 @@ const toGitHubLink = async (s: string) => {
 	return `${stateEmoji(PR)} [${s} - ${PR.title}](${PR.url}) (+${PR.additions} -${PR.deletions}) par ${PR.user.login}`;
 };
 
-const stateEmoji = (PR: any) => {
+const stateEmoji = (PR: { state: "open" | "closed"; draft: boolean; merged: boolean }) => {
 	switch (PR.state) {
 		case "open":
 			if (PR.draft) return "<:draft:1578791242655858838>";
