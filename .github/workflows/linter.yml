@@ -45,19 +45,19 @@ jobs:
               uses: actions/setup-node@v4
               with:
                   node-version: 20
-                  cache: "yarn"
+                  cache: "npm"
 
             - name: Install dependencies
-              run: yarn --immutable
+              run: npm ci
 
             ################################
             # Run Linter against code base #
             ################################
             - name: ESLint
-              run: yarn lint
+              run: npm run lint
 
             - name: Prettier
-              run: yarn prettier
+              run: npm run prettier
 
             - name: Compile TypeScript Test
-              run: yarn test
+              run: npm run test
