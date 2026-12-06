@@ -34,7 +34,7 @@ class Bot extends Client {
 				IntentsBitField.Flags.DirectMessageTyping,
 				IntentsBitField.Flags.GuildScheduledEvents,
 				IntentsBitField.Flags.GuildMessageTyping,
-				IntentsBitField.Flags.MessageContent,
+				IntentsBitField.Flags.MessageContent
 			]
 		});
 		this.config = config; // récupérer la config
