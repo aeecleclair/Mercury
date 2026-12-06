@@ -15,10 +15,8 @@ name: Lint Code Base
 # Start the job on all push #
 #############################
 on:
-    push:
-        branches-ignore: []
     pull_request:
-        branches: [master, main, typescript]
+        types: [opened, ready_for_review, synchronize]
 
 ###############
 # Set the Job #
