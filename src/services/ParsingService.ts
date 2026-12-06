@@ -49,7 +49,7 @@ const toGitHubLink = async (s: string) => {
 	});
 	if (res.status >= 400) return `[${s}](https://github.com/aeecleclair/${repository}/pull/${number})`;
 	const PR = await res.json();
-	return `${stateEmoji(PR)} [${s} - ${PR.title}](${PR.html_url}) (+${PR.additions} -${PR.deletions}) par ${PR.user.login}`;
+	return `${stateEmoji(PR)} [${s} - ${PR.title}](<${PR.html_url}>) (+${PR.additions} -${PR.deletions}) par ${PR.user.login}`;
 };
 
 const stateEmoji = (PR: { state: "open" | "closed"; draft: boolean; merged: boolean }) => {
