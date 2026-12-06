@@ -12,7 +12,7 @@
 		"devwithwatch": "node dist/index.js",
 		"lint": "eslint .",
 		"prettier": "prettier --check **/*.ts",
-		"check": "yarn lint && yarn prettier && yarn test",
+		"check": "npm run lint && npm run prettier && npm run test",
 		"format": "prettier --write **/*.ts"
 	},
 	"repository": {
