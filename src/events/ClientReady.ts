@@ -25,7 +25,10 @@ export default class ClientReady extends DiscordEvent<Events.ClientReady> {
 	loadFonts() {
 		GlobalFonts.registerFromPath(path.resolve(process.cwd(), "assets/fonts/dejavu-sans.book.ttf"), "DejaVu Sans");
 
-		GlobalFonts.registerFromPath(path.resolve(process.cwd(), "assets/fonts/dejavu-sans.bold.ttf"), "DejaVu Sans Bold");
+		GlobalFonts.registerFromPath(
+			path.resolve(process.cwd(), "assets/fonts/dejavu-sans.bold.ttf"),
+			"DejaVu Sans Bold"
+		);
 		console.log("Fonts loaded successfully.");
 	}
 
@@ -34,7 +37,7 @@ export default class ClientReady extends DiscordEvent<Events.ClientReady> {
 		this.client.user.setActivity("Code 24/7");
 
 		this.loadFonts();
-		
+
 		this.management.handle();
 		this.permanence.handle();
 	}

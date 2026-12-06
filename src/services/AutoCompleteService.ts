@@ -4,12 +4,12 @@ import Bot from "../../main";
 import { AutocompleteInteraction } from "discord.js";
 
 interface CacheEntry {
-	data: {paths?: []};
+	data: { paths?: [] };
 	timestamp: number;
 }
 
 class AutoCompleteService {
-    private _client: Bot;
+	private _client: Bot;
 	private apiResponseCache: Map<string, CacheEntry>;
 	private readonly CACHE_DURATION = 5 * 60 * 1000; // 5 minutes
 
@@ -22,16 +22,16 @@ class AutoCompleteService {
 		return Date.now() - entry.timestamp < this.CACHE_DURATION;
 	}
 
-	private async getCachedOrFetch(url: string): Promise<{paths?: []}> {
+	private async getCachedOrFetch(url: string): Promise<{ paths?: [] }> {
 		const cached = this.apiResponseCache.get(url);
-		
+
 		if (cached && this.isCacheValid(cached)) {
 			return cached.data;
 		}
 
 		const res = await fetch(url);
 		const data = await res.json();
-		
+
 		this.apiResponseCache.set(url, {
 			data,
 			timestamp: Date.now()
@@ -54,13 +54,9 @@ class AutoCompleteService {
 			const data = await this.getCachedOrFetch(apiUrl);
 
 			const allPaths = Object.keys(data.paths);
-			const matchingPaths = allPaths.filter(path => 
-				path.toLowerCase().includes(focusedValue.toLowerCase())
-			);
+			const matchingPaths = allPaths.filter(path => path.toLowerCase().includes(focusedValue.toLowerCase()));
 
-			interaction.respond(
-				matchingPaths.slice(0, 20).map(path => ({ name: path, value: path }))
-			);
+			interaction.respond(matchingPaths.slice(0, 20).map(path => ({ name: path, value: path })));
 			return;
 		}
 	}
