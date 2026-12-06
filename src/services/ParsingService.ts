@@ -49,7 +49,20 @@ const toGitHubLink = async (s: string) => {
 	});
 	if (res.status >= 400) return `[${s}](https://github.com/aeecleclair/${repository}/pull/${number})`;
 	const PR = await res.json();
-	return `[${s} - ${PR.title}](${PR.url}) (+${PR.additions} -${PR.deletions}) par ${PR.user.login}`;
+	return `${stateEmoji(PR)} [${s} - ${PR.title}](${PR.url}) (+${PR.additions} -${PR.deletions}) par ${PR.user.login}`;
+};
+
+const stateEmoji = (PR: { state: "open" | "closed"; draft: boolean; merged: boolean }) => {
+	switch (PR.state) {
+		case "open":
+			if (PR.draft) return "<:draft:1578791242655858838>";
+			return "<:open:1578791136544301248>";
+		case "closed":
+			if (PR.merged) return "<:merged:1578791911706075227>";
+			return "<:closed:1578791195176337549>";
+		default:
+			return "cow";
+	}
 };
 
 export default ParsingService;
