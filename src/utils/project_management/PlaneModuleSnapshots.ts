@@ -197,7 +197,8 @@ function createPlaneClient(config: PlaneApiConfig) {
 async function mapWithConcurrency<T, R>(
     values: T[],
     concurrency: number,
-    mapper: (value: T, index: number) => Promise<R>,
+	// eslint-disable-next-line no-unused-vars
+	mapper: (value: T, index: number) => Promise<R>
 ): Promise<R[]> {
     const results = new Array<R>(values.length);
     let nextIndex = 0;
